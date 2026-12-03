@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111612"><meta name="description" content="Gray Zone Warfare 0.5.1.1 unofficial vendor reputation calculator. 日本語・English対応。">
+<title>GZW | ベンダー評判計算機</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="calc.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<div class="shell">
+<header><a class="brand" href="./" aria-label="GZW calculator home"><span class="insignia" aria-hidden="true">GZ</span><span>GRAY ZONE WARFARE<small>COMMUNITY FIELD TOOLS</small></span></a><div class="language" aria-label="Language"><button id="ja" lang="ja" aria-pressed="true">日本語</button><button id="en" lang="en" aria-pressed="false">EN</button></div></header>
+<main>
+<div class="intro"><div><p class="eyebrow">VENDOR OPERATIONS / <span>0.5.1.1</span></p><h1 data-t="title">ベンダー評判計算機</h1><p data-t="intro">手持ちの資金で、目標まであとどれくらい。</p></div><div class="stamp" data-t="model">実測に基づく仮説モデル</div></div>
+<div class="workspace">
+<section class="panel inputs" aria-labelledby="input-title"><div class="section-head"><h2 id="input-title" data-t="inputs">取引プラン</h2><button id="reset" class="quiet" data-t="reset">例に戻す</button></div>
+<form id="form" novalidate>
+<div class="pair"><label><span data-t="vendor">ベンダー</span><select id="vendor"></select></label><label><span data-t="rank">現在ランク</span><select id="rank"><option value="2">2 → 3</option><option value="3">3 → 4</option></select></label></div>
+<label><span data-t="product">使用商品</span><select id="product"></select></label><p id="product-note" class="hint"></p>
+<div class="pair"><label><span data-t="loot">戦利品売却額 ($)</span><input id="loot" type="number" min="0" step="any" inputmode="decimal" value="40000" required></label><label><span data-t="cash">使用可能な現金 ($)</span><input id="cash" type="number" min="0" step="any" inputmode="decimal" value="10000" required></label></div>
+<label><span data-t="extra">追加投入資金 ($)</span><input id="extra" type="number" min="0" step="any" inputmode="decimal" value="0" required></label><p class="hint" data-t="fundHint">現金に含めていない分だけ入力。不要な項目は0。</p>
+<div class="pair"><label><span data-t="current">現在評判</span><input id="current" type="number" min="0" step="any" inputmode="decimal" value="0" required></label><label><span data-t="target">目標評判</span><input id="target" type="number" min="0" step="any" inputmode="decimal" value="500" required></label></div>
+<label><span data-t="tasks">予定タスク評判</span><input id="tasks" type="number" min="0" step="any" inputmode="decimal" value="0" required></label><p class="hint" data-t="targetHint">目標500は計算例です。閾値は自動設定しません。</p>
+</form></section>
+<section class="panel results" aria-labelledby="result-title"><div class="section-head"><h2 id="result-title" data-t="results">資金内で実行した場合</h2><span class="tag" data-t="one">1個ずつ売買</span></div>
+<div id="result-content" aria-live="polite" aria-atomic="true"><p id="status" class="status"></p>
+<div class="hero-result"><span data-t="reached">到達評判（推定）</span><div><strong id="reached">—</strong><span id="target-value"></span></div><progress id="progress" max="100" value="0" aria-label="Target progress"></progress><p id="remaining"></p></div>
+<div class="result-grid"><div><span data-t="quantity">売買する個数</span><strong id="quantity">—</strong></div><div><span data-t="balance">売買後の残金</span><strong id="balance">—</strong></div></div>
+<div class="additional"><span data-t="additional">目標までに必要な追加資金</span><strong id="additional">—</strong><p data-t="additionalHint">入力済み資金に加える金額。最後の購入時に必要な立替分も含みます。</p></div></div>
+<p class="result-note" data-t="estimate">予定タスク完了後の見込みです。購入前に解放条件・在庫・価格をご確認ください。</p>
+</section></div>
+<section class="disclosures" aria-label="Details">
+<details><summary data-t="details">計算の内訳・立替資金</summary><div class="details-body"><p data-t="bridgeIntro">主結果は立替なし。別に残した既存資金で立替できる場合は、下の「立替可」を参照してください。</p><div id="breakdown"></div></div></details>
+<details><summary data-t="products">商品データ・資金効率</summary><div class="details-body"><p data-t="productIntro">原本の全12商品。候補ランクは購入解放を保証しません。構成部品は提示された構成・価格を1セットとして扱います。</p><div class="table-scroll" tabindex="0"><table id="product-table"></table></div><p class="hint" data-t="source">出典：ユーザー提供の候補価格・観測（原本：2026-12-03、ゲーム0.5.1.1）。</p></div></details>
+<details><summary data-t="notes">使い方・検証上の注意</summary><div class="details-body"><div class="callout" data-t="coefficient">購入額×0.002、売却額×0.006は仮説値です。公式確定値ではありません。</div><dl id="notes"></dl><h3 data-t="observations">実測と仮説値の照合</h3><div class="table-scroll"><table id="observations"></table></div><p data-t="observationHint">3例は四捨五入した表示値と整合しますが、内部丸め・一括取引まで確定する証拠ではありません。</p><h3 data-t="migration">原本との互換性・確認事項</h3><ul id="issues"></ul></div></details>
+</section>
+<noscript>JavaScriptを有効にしてください。Please enable JavaScript to use this calculator.</noscript>
+</main><footer><span>UNOFFICIAL COMMUNITY TOOL</span><p data-t="footer">Gray Zone Warfareの非公式ツールです。ゲーム運営とは関係ありません。</p></footer>
+</div></body></html>
