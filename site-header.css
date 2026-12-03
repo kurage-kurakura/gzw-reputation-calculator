@@ -1,0 +1,44 @@
+/* Shared LOG header. The SVG viewport hides empty margins in the original,
+   unmodified PNG; it does not redraw or recolor the logo. */
+.site-header {
+  min-height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #111c16;
+  border-bottom: 1px solid var(--line);
+}
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.4;
+}
+.site-header .brand-emblem {
+  display: block;
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+}
+.site-header .brand small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 400;
+  letter-spacing: .12em;
+}
+.site-header .language { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .site-header { min-height: 84px; gap: 10px; }
+  .site-header .brand { gap: 8px; font-size: .75rem; letter-spacing: .02em; }
+  .site-header .brand-emblem { width: 48px; height: 48px; flex-basis: 48px; }
+  .site-header .brand small { font-size: .6875rem; letter-spacing: .06em; }
+}
