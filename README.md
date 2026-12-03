@@ -1,5 +1,22 @@
 # GZW reputation calculator
 
+## LOG Japan Branchヘッダー（2026-12-04）
+
+- `index.html` のヘッダーを正式LOG画像、LAMANG OBSERVATION GROUP、JAPAN BRANCHに変更。言語切替は維持。
+- `site-header.css` に共通ヘッダーのスタイルを分離。暗い緑の背景と下端の1px線のみ。現状は1ページ構成で、他ページではこのCSSと同じヘッダーマークアップを再利用できる。
+- `style.css` から旧ヘッダー専用の指定だけを削除。計算機の配置・機能・データは変更なし。
+- `assets/log-japan-branch.png` は参照チャットの添付 `LOGlogo_gouseiyou.png` をバイト単位でそのままコピー。SVGは元画像の空白部分を表示領域から除くためだけに使用し、ロゴの描き直し・色変更はしていない。
+- ビルド工程のない静的サイト。既存の回帰・目標テスト、JavaScript構文、ロゴ一致、計算機部分の変更なし、参照ファイルの存在を確認。HTTPとブラウザーのプレビューはローカル接続の制限により確認未完了。
+
+### この変更のGitHub Pages反映
+
+1. `index.html`、`style.css`、新規 `site-header.css`、`assets/log-japan-branch.png`、このREADMEをリポジトリに反映する。`assets` フォルダー構造を保持する。
+2. 現在の作業フォルダーには以前の自動目標機能の未コミット変更もある。これが公開先に未反映なら、既存の `app.js` と `targets.js` も合わせて反映する（下記の公開反映手順参照）。
+3. GitHubのSettings → Pagesで現在の公開元を確認し、そのブランチ／フォルダーへコミットをpush。main / (root)ならこのフォルダーの中身がリポジトリ直下になるようにする。Actions方式なら既存ワークフローに従う。
+4. Pagesのデプロイ成功後、公開URLでLOG画像・2行の組織名・日本語/EN切替を確認する。キャッシュが残る場合は強制再読み込み。
+
+今回の作業ではコミット・push・公開操作は実施していない。
+
 既存のGitHub Pagesアプリに次ランク目標の自動設定を追加した版です。
 
 ## 変更点
