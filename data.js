@@ -149,6 +149,42 @@ globalThis.GZW_DATA = {
       "sell": 357,
       "noteJa": "ランク3候補。完成品と区別",
       "noteEn": "Rank 3 candidate. Components, not a complete weapon."
+    },
+    {
+      "id": "handshake-safelock",
+      "vendor": "Handshake",
+      "vendorJa": "ハンドシェイク",
+      "ja": "セーフロック",
+      "en": "Safe Lock",
+      "rank": 1,
+      "buy": 10000,
+      "sell": 3000,
+      "noteJa": "ランク1以上。0.5.2.1で調査。英語の正式名称は未確認。",
+      "noteEn": "Rank 1 or higher. Researched in 0.5.2.1. Official English name unverified."
+    },
+    {
+      "id": "gunny-m700-18",
+      "vendor": "Gunny",
+      "vendorJa": "ガニー",
+      "ja": "M700 18\"",
+      "en": "M700 18\"",
+      "rank": 2,
+      "buy": 714,
+      "sell": 214,
+      "noteJa": "ランク2以上。0.5.2.1で調査。英語の正式名称は未確認。",
+      "noteEn": "Rank 2 or higher. Researched in 0.5.2.1. Official English name unverified."
+    },
+    {
+      "id": "gunny-p-repair-kit",
+      "vendor": "Gunny",
+      "vendorJa": "ガニー",
+      "ja": "P銃修理キット",
+      "en": "P Gun Repair Kit",
+      "rank": 3,
+      "buy": 3700,
+      "sell": 1110,
+      "noteJa": "ランク3以上。0.5.2.1で調査。英語の正式名称は未確認。",
+      "noteEn": "Rank 3 or higher. Researched in 0.5.2.1. Official English name unverified."
     }
   ],
   "notes": [

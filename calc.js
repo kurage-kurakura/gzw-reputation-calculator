@@ -3,7 +3,7 @@
   // Direct translation of 計算機. G numbers are original cell addresses.
   function calculate(x,p,buyCoefficient=0.002,sellCoefficient=0.006){
     const vals=['rank','loot','cash','extra','current','target','tasks'].map(k=>x[k]);
-    if(vals.some(v=>typeof v!=='number'||!Number.isFinite(v))||vals.slice(1).some(v=>v<0)||![2,3].includes(x.rank)) return {error:'input'};
+    if(vals.some(v=>typeof v!=='number'||!Number.isFinite(v))||vals.slice(1).some(v=>v<0)||![1,2,3].includes(x.rank)) return {error:'input'};
     if(!p) return {error:'product'};
     if(p.rank>x.rank) return {error:'rank'};
     const P=p.buy,S=p.sell,D=P-S,R=P*buyCoefficient+S*sellCoefficient;
